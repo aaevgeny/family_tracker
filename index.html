@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta name="description" content="Уговорка помогает семье помнить о договорённостях и обещаниях." />
+    <title>Уговорка — семейные договорённости</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Уговорка, на главную">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><b></b></span>
+          <span>уговорка</span>
+        </a>
+        <div class="topbar-right">
+          <div class="role-switch" role="group" aria-label="Режим приложения">
+            <button type="button" class="role-button active" data-role="child">Ребёнок</button>
+            <button type="button" class="role-button" data-role="adult">Взрослый</button>
+          </div>
+          <button class="avatar-button" type="button" aria-label="Профиль семьи" title="Профиль семьи">А</button>
+        </div>
+      </header>
+
+      <main id="app-main" class="main-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow" id="date-label">СЕМЬЯ · СЕГОДНЯ</p>
+            <h1 id="page-title">Привет, Аня</h1>
+            <p id="page-subtitle" class="subtitle">Вот ваши договорённости на сегодня</p>
+          </div>
+          <button id="settings-button" class="icon-button settings-button" type="button" aria-label="Настройки семьи" title="Настройки">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-3.3l-.2-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.6-2.8 1.1-.9a8 8 0 0 1 0-1.8l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.5-.9l.2-1.5h3.3l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.6 2.8-1.1.9a8 8 0 0 1 0 1.8Z"/></svg>
+          </button>
+        </section>
+
+        <div id="view-root" aria-live="polite"></div>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Разделы">
+        <button type="button" class="nav-item active" data-view="family">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 10.5 12 4l8.2 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-4.1v-6h-5.2v6H5.3a1.5 1.5 0 0 1-1.5-1.5v-8Z"/></svg>
+          <span>Семья</span>
+        </button>
+        <button type="button" class="nav-item" data-view="personal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.6-3.1 2.8-4.8 6.5-4.8s5.9 1.7 6.5 4.8"/></svg>
+          <span>Личное</span>
+        </button>
+        <button type="button" class="nav-item" data-view="rewards">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v12H5zM3.5 5.2h17v3h-17zM12 5.2v14.8"/><path d="M12 5.2c-2.8 0-4.4-.7-4.4-2.1 0-.8.6-1.3 1.4-1.3 1.4 0 2.3 1.6 3 3.4Zm0 0c2.8 0 4.4-.7 4.4-2.1 0-.8-.6-1.3-1.4-1.3-1.4 0-2.3 1.6-3 3.4Z"/></svg>
+          <span>Награды</span>
+        </button>
+      </nav>
+    </div>
+
+    <dialog id="modal" class="modal">
+      <form method="dialog" class="modal-scrim-form"><button class="scrim-close" aria-label="Закрыть"></button></form>
+      <div class="modal-card" id="modal-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
