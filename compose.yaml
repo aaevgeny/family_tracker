@@ -1,0 +1,23 @@
+services:
+  ugovorovka:
+    build: .
+    image: ugovorovka:latest
+    container_name: ugovorovka
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      DATA_DIR: /data
+      FAMILY_TIME_ZONE: ${FAMILY_TIME_ZONE:-Europe/Moscow}
+      APP_ORIGINS: ${APP_ORIGINS:-capacitor://localhost,http://localhost,https://localhost}
+    ports:
+      - "${UGOVORKA_PORT:-8080}:8080"
+    volumes:
+      - ugovorovka-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+volumes:
+  ugovorovka-data:

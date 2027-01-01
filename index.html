@@ -16,11 +16,8 @@
           <span>уговорка</span>
         </a>
         <div class="topbar-right">
-          <div class="role-switch" role="group" aria-label="Режим приложения">
-            <button type="button" class="role-button active" data-role="child">Ребёнок</button>
-            <button type="button" class="role-button" data-role="adult">Взрослый</button>
-          </div>
-          <button class="avatar-button" type="button" aria-label="Профиль семьи" title="Профиль семьи">А</button>
+          <span id="session-role" class="session-role" hidden></span>
+          <button id="logout-button" class="small-button neutral" type="button" hidden>Выйти</button>
         </div>
       </header>
 
@@ -60,6 +57,7 @@
       <div class="modal-card" id="modal-content"></div>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app-config.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
